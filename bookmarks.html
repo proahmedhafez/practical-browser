@@ -1,0 +1,40 @@
+<!doctype html><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src * data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action https://search.brave.com"><title>Bookmarks</title><link rel=stylesheet href=fonts.css><link rel=stylesheet href=motion.css><script src=i18n.js></script><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-size:15px;color:#e8f0ff;background:radial-gradient(700px 400px at 20% 10%,#2b6cff40,transparent),radial-gradient(600px 400px at 85% 80%,#a24bff33,transparent),#070b16;padding:90px 0 130px}
+main{width:min(760px,92vw);margin:0 auto}h1{font-weight:300;font-size:34px;margin:0 0 20px}
+button,select,input{font:inherit;color:#fff;background:#ffffff14;border:1px solid #ffffff2a;border-radius:11px;padding:8px 14px;outline:0;transition:.18s}
+button{cursor:pointer;display:inline-flex;align-items:center;gap:7px}button:hover{background:#ffffff26;transform:translateY(-1px);box-shadow:0 6px 18px #6aa8ff30}
+input:focus,select:focus{border-color:#6aa8ff;box-shadow:0 0 0 3px #6aa8ff30}option{background:#101830;color:#fff}.r select{width:130px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;padding:12px;border-radius:18px;background:#ffffff0d;border:1px solid #ffffff1a;backdrop-filter:blur(8px)}.bar input{flex:1;min-width:160px}
+.bar .g{background:linear-gradient(135deg,#4d8dff,#a24bff);border:0}
+#msg{opacity:.7;margin:10px 4px;min-height:20px}
+.sh{margin:26px 0 10px;display:flex;gap:10px;align-items:center}.sh b{flex:1;font-weight:600;font-size:16px}.sh svg{flex:none}.sh input{padding:5px 10px}
+.r{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff14;margin-bottom:8px;transition:.18s}.r:hover{background:#ffffff16;border-color:#ffffff30}
+.r a{flex:1;min-width:0;color:#dbe8ff;text-decoration:none}.r a span,.r a small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.r small{opacity:.5;direction:ltr;text-align:start;font-size:12px}
+.ic{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#4d8dff,#a24bff);display:grid;place-items:center;font-weight:700;overflow:hidden;flex:none}.ic img{width:22px;height:22px}
+.x{padding:7px;border-radius:10px}.x:hover{background:#ff5a7a40}.emp{opacity:.45;padding:6px 10px}
+</style><link rel=stylesheet href=theme.css><main><h1 data-i=bookmarks></h1>
+<div class=bar><input id=nf data-ph=newfolder><button class=g id=mk><svg width=16 height=16 viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke=#fff stroke-width=2 stroke-linecap=round /></svg><span data-i=create></span></button><button id=imp><svg width=16 height=16 viewBox="0 0 16 16" fill=none stroke=#fff stroke-width=1.7 stroke-linecap=round stroke-linejoin=round><path d="M8 2v8M5 7l3 3 3-3M3 13h10" /></svg><span data-i=imp></span></button><button id=exp><svg width=16 height=16 viewBox="0 0 16 16" fill=none stroke=#fff stroke-width=1.7 stroke-linecap=round stroke-linejoin=round><path d="M8 10V2M5 5l3-3 3 3M3 13h10" /></svg><span data-i=exp></span></button></div><div id=msg></div><div id=l></div></main><script>
+let SPS=[];const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const FI='<svg width=26 height=22 viewBox="0 0 34 30"><path d="M3 7a3 3 0 0 1 3-3h7l3 3.5h12a3 3 0 0 1 3 3V22a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill=#7a5cff opacity=.55 /><rect x=3 y=10 width=28 height=15 rx=3.5 fill=#ffb27a /><rect x=3 y=10 width=28 height=7 rx=3.5 fill=#fff opacity=.25 /></svg>';
+const TR='<svg width=16 height=16 viewBox="0 0 16 16" fill=none stroke=#fff stroke-width=1.6 stroke-linecap=round stroke-linejoin=round><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.6 9h5.8l.6-9" /></svg>';
+const PN='<svg width=14 height=14 viewBox="0 0 16 16" fill=none stroke=#fff stroke-width=1.6 stroke-linecap=round stroke-linejoin=round><path d="M2 14l1-4 8-8 3 3-8 8z" /></svg>';
+let ren=null;
+function draw(){l.innerHTML='';SPS.forEach(sp=>{const sec=document.createElement('div');const root=sp.id==='saved';
+ const nm=ren===sp.id?`<input data-rin value="${esc(sp.name)}">`:`<b>${root?tr('rootname'):esc(sp.name)}</b>`;
+ sec.innerHTML=`<div class=sh>${FI}${nm}${root?'':`<button data-ren title="${tr('rename')}">${PN}</button><button class=x data-df title="${tr('delf')}">${TR}</button>`}</div>`;
+ sp.items.forEach(b=>{const d=document.createElement('div');d.className='r';
+  d.innerHTML=`<div class=ic>${b.icon?`<img src="${esc(b.icon)}">`:esc((b.title||'?')[0].toUpperCase())}</div><a href="#"><span>${esc(b.title)}</span><small>${esc(b.url)}</small></a><select><option value="">${tr('move')}</option>${SPS.filter(x=>x.id!==sp.id).map(x=>`<option value="${x.id}">${x.id==='saved'?tr('rootname'):esc(x.name)}</option>`).join('')}</select><button class=x title="${tr('b_del')}">${TR}</button>`;
+  const im=d.querySelector('img');if(im)im.onerror=()=>{im.parentNode.textContent=(b.title||'?')[0].toUpperCase()};
+  d.querySelector('a').onclick=e=>{e.preventDefault();H.send('open',b.url)};
+  d.querySelector('select').onchange=e=>{if(e.target.value)H.send('sp-move',b.url,sp.id,e.target.value)};d.querySelector('button').onclick=()=>H.send('sp-rm',sp.id,b.url);sec.appendChild(d)});
+ if(!sp.items.length){const e=document.createElement('div');e.className='emp';e.textContent='\u2014';sec.appendChild(e)}
+ const rn=sec.querySelector('[data-ren]');if(rn)rn.onclick=()=>{ren=sp.id;draw();const i=document.querySelector('[data-rin]');i.focus();i.select()};
+ const ri=sec.querySelector('[data-rin]');if(ri){const done=ok=>{if(ren===null)return;const v=ri.value.trim();const id=ren;ren=null;if(ok&&v)H.send('sp-rename',id,v);else draw()};ri.onkeydown=e=>{if(e.key==='Enter')done(true);if(e.key==='Escape')done(false)};ri.onblur=()=>done(true)}
+ const df=sec.querySelector('[data-df]');if(df)df.onclick=()=>H.send('sp-del',sp.id);
+ l.appendChild(sec)})}
+H.get().then(applyLook);H.onSet(s=>{applyLook(s);draw()});H.bmGet().then(x=>{SPS=x.spaces;draw()});H.on(s=>{if(s.spaces){SPS=s.spaces;draw()}});
+mk.onclick=()=>{if(nf.value.trim()){H.send('sp-new',nf.value.trim());nf.value=''}};nf.onkeydown=e=>{if(e.key==='Enter')mk.onclick()};
+imp.onclick=async()=>{const r=await H.bmImport();SPS=r.spaces;draw();msg.textContent=r.found.length?(r.found.join(' | ')+' \u2192 +'+r.added):tr('noprof')};
+exp.onclick=async()=>{const r=await H.bmExport();msg.textContent=r.ok?('\u2713 '+r.path):''};</script>
+<script src=motion.js></script>
+<script src=back.js></script>
