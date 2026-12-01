@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src * data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action https://search.brave.com"><link rel=stylesheet href=fonts.css><link rel=stylesheet href=motion.css><script src=i18n.js></script><style>
+*{box-sizing:border-box}html,body{margin:0;height:100vh;overflow:hidden;background:transparent}
+#w{position:absolute;left:4px;top:4px;display:flex;flex-direction:column;align-items:center;gap:8px}
+#ic{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px;cursor:pointer;background:linear-gradient(135deg,#4d8dff,#a24bff);border:1px solid #ffffff44;box-shadow:0 6px 22px #0009,0 0 0 0 #8ec1ff00;transition:transform .3s cubic-bezier(.34,1.45,.5,1),box-shadow .25s;overflow:hidden}
+#ic:hover{transform:scale(1.12) translateX(3px);box-shadow:0 8px 26px #6aa8ffaa,0 0 30px #8b5cf666}#ic img{width:28px;height:28px}
+#ic.on{box-shadow:0 0 0 2px #8ec1ff,0 6px 22px #0009}
+.b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#0b1224b3;border:1px solid #ffffff33;cursor:pointer;opacity:.85;transition:.2s}.b:hover{opacity:1;background:#ffffff26}
+#pin.on{background:#ffd36a;border-color:#ffd36a}#pin.on svg{stroke:#241a00}
+</style><link rel=stylesheet href=theme.css><div id=w><div id=ic></div><div class=b id=pin title=Pin><svg width=14 height=14 viewBox="0 0 16 16" fill=none stroke=#fff stroke-width=1.7 stroke-linecap=round stroke-linejoin=round><path d="M9.5 2l4.5 4.5-2 .5-2.5 2.5.3 3-1 1L6 10l-3.5 3.5M6 10L3.5 7.5l1-1 3-.3L10 3.7z" /></svg></div><div class=b id=x title=Close><svg width=12 height=12 viewBox="0 0 16 16" stroke=#fff stroke-width=2 stroke-linecap=round><path d="M3 3l10 10M13 3L3 13" /></svg></div></div>
+<script>
+ic.onclick=()=>H.send('pn-toggle');pin.onclick=()=>H.send('pn-pin');x.onclick=()=>H.send('pn-close');
+H.on(s=>{const p=s.panel;if(!p)return;ic.classList.toggle('on',p.open);pin.classList.toggle('on',p.pinned);ic.title=p.title||'';
+ ic.innerHTML=p.icon?`<img src="${encodeURI(p.icon).replace(/"/g,'%22')}">`:((p.title||'?')[0]||'?').toUpperCase()});
+H.get().then(applyLook);H.onSet(applyLook);
+</script>
+<script src=motion.js></script>

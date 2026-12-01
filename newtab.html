@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src * data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action https://search.brave.com"><link rel=stylesheet href=fonts.css><link rel=stylesheet href=motion.css><script src=i18n.js>
+(()=>{const f=document.getElementById('sf');f.onsubmit=e=>{e.preventDefault();const q=f.q.value.trim();if(q)H.send('open',q)};
+H.get().then(s=>H.invoke('engine-name').then(n=>{if(n)setTimeout(()=>{f.q.placeholder=(s.lang==='ar'?'ابحث باستخدام ':'Search with ')+n},80)}))})();
+</script><title>New tab</title><style>
+*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;place-items:center;color:#e8f0ff;background:#070b16;overflow:hidden}
+.a{position:fixed;inset:-20%;background:radial-gradient(600px 400px at 25% 30%,#2b6cff55,transparent),radial-gradient(600px 400px at 75% 70%,#a24bff44,transparent),radial-gradient(500px 300px at 60% 20%,#00e0c030,transparent);animation:d 18s ease-in-out infinite alternate;filter:blur(30px)}
+@keyframes d{to{transform:translate(6%,4%) scale(1.15) rotate(6deg)}}
+main{position:relative;text-align:center;width:min(640px,86vw)}
+#c{font-size:84px;font-weight:200;letter-spacing:2px}#d{opacity:.6;margin-bottom:28px}
+form input{width:100%;height:54px;border-radius:27px;border:1px solid #ffffff2a;background:#ffffff14;backdrop-filter:blur(24px);color:#fff;font-size:17px;padding:0 24px;outline:0}
+form input:focus{border-color:#7db3ff;box-shadow:0 0 0 4px #5b9dff33,0 0 40px #5b9dff44}
+.g{display:flex;gap:18px;justify-content:center;margin-top:34px}
+.g a{width:84px;text-decoration:none;color:#cfdcff;font-size:12px}.g i{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 8px;border-radius:20px;font-style:normal;font-weight:700;font-size:24px;color:#fff;transition:.2s;box-shadow:0 8px 24px #0006}.g a:hover i{transform:translateY(-6px) scale(1.08);box-shadow:0 14px 34px #5b9dff55}
+</style><link rel=stylesheet href=theme.css><script>H.invoke('wp-get').then(u=>{if(!u)return;document.getElementById('wa').style.display='none';const b=document.body.style;b.background=`linear-gradient(#0006,#0009),url(${u}) center/cover no-repeat`})</script><div class=a id=wa></div><main><div id=c></div><div id=d></div>
+<form id=sf><input name=q data-ph=search autofocus autocomplete=off></form>
+<div class=g><a href="https://web.whatsapp.com"><i style="background:#25D366">W</i>WhatsApp</a><a href="https://web.telegram.org/k/"><i style="background:#2AABEE">T</i>Telegram</a><a href="https://www.messenger.com"><i style="background:#A033FF">M</i>Messenger</a><a href="https://www.facebook.com"><i style="background:#1877F2">f</i>Facebook</a><a href="https://www.youtube.com"><i style="background:#ef4444">▶</i>YouTube</a></div></main>
+<script>let LG='en';function t(){const n=new Date();c.textContent=n.toLocaleTimeString(LG==='ar'?'ar-EG':[], {hour:'2-digit',minute:'2-digit'});d.textContent=n.toLocaleDateString(LG==='ar'?'ar-EG':[], {weekday:'long',month:'long',day:'numeric'})}t();let iv=setInterval(t,1000);
+function ap(s){document.getElementById('c').style.visibility=s.ntClock===false?'hidden':'';document.getElementById('d').style.visibility=s.ntDate===false?'hidden':'';const g=document.querySelector('.g');if(g)g.style.display=s.ntShortcuts===false?'none':'';LG=s.lang;applyLook(s);document.querySelector('.a').style.display=s.anim?'':'none';t()}H.get().then(ap);H.onSet(ap);
+const pause=p=>{document.querySelector('.a').style.animationPlayState=p?'paused':'running';clearInterval(iv);if(!p)iv=setInterval(t,1000)};
+document.addEventListener('visibilitychange',()=>pause(document.hidden));addEventListener('blur',()=>pause(true));addEventListener('focus',()=>pause(false));</script>
+<script src=motion.js></script>

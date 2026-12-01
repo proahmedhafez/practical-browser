@@ -1,0 +1,42 @@
+<!doctype html><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'"><link rel=stylesheet href=fonts.css><script src=i18n.js></script><script src=i18n2.js></script><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;user-select:none;background:#070b16}
+#st{position:absolute;inset:0;overflow:auto}#im{display:block;transform-origin:0 0}
+#dim{position:absolute;inset:0;background:#000a;pointer-events:none}
+#sel{position:absolute;display:none;border:1.5px solid #fff;box-shadow:0 0 0 9999px #000a,0 0 24px #5b9dff88;pointer-events:none;border-radius:3px}
+#bar{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:18px;background:#0c1428ee;border:1px solid #ffffff2a;box-shadow:0 12px 40px #000a;backdrop-filter:blur(20px);color:#e8f0ff;font-size:13px;align-items:center;animation:pi .22s cubic-bezier(.34,1.45,.5,1);z-index:5;white-space:nowrap}
+@keyframes pi{from{opacity:0;transform:translate(-50%,-10px) scale(.96)}}
+#bar button{font:inherit;color:inherit;display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:12px;border:0;background:#ffffff12;cursor:pointer;transition:.18s}
+#bar button:hover{background:linear-gradient(135deg,#4d8dff,#a24bff);transform:translateY(-1px)}
+#bar .x{padding:0 11px;background:transparent}#bar .t{padding:0 12px;opacity:.85}
+svg{display:block}
+#toast{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);padding:10px 20px;border-radius:14px;background:#0c1428ee;border:1px solid #ffffff2a;color:#fff;display:none}
+</style><div id=st><img id=im draggable=false></div><div id=dim></div><div id=sel></div><div id=bar></div><div id=toast></div><script>
+const IC={a:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/>',v:'<rect x=3 y=4 width=18 height=14 rx=2.5 /><path d="M8 21h8"/>',f:'<rect x=6 y=2.5 width=12 height=19 rx=2.5 /><path d="M9.5 7h5M9.5 11h5M9.5 15h3"/>',c:'<rect x=8 y=8 width=12 height=12 rx=2.5 /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',s:'<path d="M12 4v11M7.5 10.5l4.5 4.5 4.5-4.5M4.5 18v2h15v-2"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
+const svg=k=>`<svg width=18 height=18 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round>${IC[k]}</svg>`;
+let L='en',W=0,Hh=0,full=false,rect=null,mode='menu';const $=id=>document.getElementById(id);
+const T=k=>(I18N[L]&&I18N[L][k])||I18N.en[k]||k;
+const B=(k,ic,fn,cls)=>`<button class="${cls||''}" data-f="${fn}">${ic?svg(ic):''}${k?`<span>${T(k)}</span>`:''}</button>`;
+function bar(){const b=$('bar');b.dir=L==='ar'?'rtl':'ltr';
+ b.innerHTML=mode==='menu'?B('sh_area','a','area')+B('sh_vis','v','vis')+B('sh_full','f','full')+B('','x','close','x')
+ :mode==='drag'?`<span class=t>${T('sh_hint')}</span>`+B('','x','close','x')
+ :B('sh_copy','c','copy')+B('sh_save','s','save')+(mode==='sel'?B('sh_area','a','area'):'')+B('','x','close','x');
+ b.querySelectorAll('button').forEach(e=>e.onclick=()=>act(e.dataset.f))}
+function act(f){
+ if(f==='close')return H.send('shot-close');
+ if(f==='area'){mode='drag';rect=null;$('sel').style.display='none';$('dim').style.display='block';bar();document.body.style.cursor='crosshair'}
+ else if(f==='vis'){mode='prev';$('dim').style.display='none';bar()}
+ else if(f==='full'){H.send('shot-mode','full')}
+ else if(f==='copy'||f==='save'){const r=mode==='sel'&&rect?rect:{x:-1,y:-1,w:-1,h:-1};H.send('shot-do',f,r.x,r.y,r.w,r.h,W)}}
+H.onShot(d=>{
+ if(d.done){$('toast').textContent=T(d.done);$('toast').style.display='block';$('bar').style.display='none';return}
+ if(d.err){mode='menu';bar();return}
+ L=d.lang==='ar'?'ar':'en';W=d.w;Hh=d.h;full=!!d.full;const im=$('im');im.src=d.img;
+ if(full){im.style.width=Math.min(W,innerWidth-80)+'px';im.style.margin='70px auto 40px';mode='prev';$('dim').style.display='none';$('st').style.background='#0a1020'}
+ else{im.style.width=W+'px';im.style.margin='0'}
+ if(!full)mode='menu';bar()});
+let sx,sy,dr=false;
+addEventListener('mousedown',e=>{if(mode!=='drag'&&mode!=='sel'||e.target.closest('#bar'))return;mode='drag';dr=true;sx=e.clientX;sy=e.clientY;$('dim').style.display='none';const s=$('sel');s.style.display='block';bar()});
+addEventListener('mousemove',e=>{if(!dr)return;const x=Math.min(sx,e.clientX),y=Math.min(sy,e.clientY),w=Math.abs(e.clientX-sx),h=Math.abs(e.clientY-sy);rect={x,y,w,h};Object.assign($('sel').style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'})});
+addEventListener('mouseup',()=>{if(!dr)return;dr=false;document.body.style.cursor='';if(rect&&rect.w>6&&rect.h>6){mode='sel'}else{rect=null;$('sel').style.display='none';$('dim').style.display='block'}bar()});
+addEventListener('keydown',e=>{if(e.key==='Escape')H.send('shot-close')});
+</script>
