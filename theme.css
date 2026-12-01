@@ -1,0 +1,75 @@
+/* Day mode. Night is the base look in each page. nativeTheme.themeSource (set from Settings) drives this media query. */
+@media (prefers-color-scheme: light){
+:root{color-scheme:light}
+html:has(main) body{color:#14213d!important;background:radial-gradient(700px 400px at 20% 10%,#2b6cff24,transparent),radial-gradient(600px 400px at 85% 80%,#a24bff1c,transparent),#eef3fb!important}
+.r,.bar{background:#ffffffb8!important;border-color:#14213d1c!important;box-shadow:0 2px 10px #14213d10}
+.r:hover{background:#fff!important}
+button,select,input:not([type=range]):not([type=checkbox]){color:#14213d!important;background:#14213d0d!important;border-color:#14213d26!important}
+button:hover{background:#14213d1a!important}
+button.g{color:#fff!important;background:linear-gradient(135deg,#4d8dff,#a24bff)!important;border:0!important}
+button.g:hover{filter:brightness(1.08)}
+input::placeholder{color:#14213d80}
+option{background:#fff;color:#14213d}
+.sw span{background:#14213d30!important}
+.pb{background:#14213d1a!important}
+.r a,.g a{color:#1f3b78!important}
+.x:hover{background:#ff5a7a30!important}
+.tb{background:#ffffffb8!important;border-color:#14213d1c!important;color:#14213d!important}.tb:hover{background:#fff!important}.tb svg{color:#2b6cff!important}
+/* new tab */
+.sw input:checked+span{background:#4d8dff!important}
+#clk{color:#14213d!important}
+.t:not([style*=background]){background:#14213d14!important;color:#14213d!important}
+.t[style*=ffffff]{color:#14213d}
+
+#c,#d{color:#14213d!important}
+form input{background:#ffffffc0!important}
+/* top bar */
+#top{background:#f4f7fdcc!important;border-bottom-color:#14213d1a!important}
+.b{background:#14213d12!important;color:#1b2a4a!important}
+#url{background:#ffffffd0!important;color:#14213d!important;border-color:#14213d26!important}
+#side{background:#14213d08!important;border-right-color:#14213d14!important}
+/* dock, menus, side panel, find */
+#dock{background:#ffffffb8!important;border-color:#14213d22!important;box-shadow:0 10px 36px #14213d30!important}
+.sep{background:#14213d2e!important}
+#lab{background:#fffffff2!important;color:#14213d!important;border-color:#14213d22!important}
+#pop,#menu,.f{background:#fffffff4!important;border-color:#14213d22!important;color:#14213d!important;box-shadow:0 12px 40px #14213d38!important}
+#pop .it:hover,#menu div:hover{background:#14213d14!important}
+#menu hr,#pop .ft{border-color:#14213d1c!important;background-color:#14213d1c}
+#pop .ft{background:none!important}
+#pop .ft button{background:#14213d0d!important}
+#pop h4 span{color:#2b6cff!important}
+.b[id]{color:#1b2a4a}
+#c{color:#14213d}
+.t.on::after{background:#2b6cff!important}
+.t x{background:#14213dd0!important;color:#fff}
+.t,.ic,#ic{color:#fff}
+#pin svg,.b svg{color:inherit}
+/* side-panel handle */
+body:has(#ic) .b{background:#ffffffe6!important;border-color:#14213d33!important;opacity:1}
+body:has(#ic) .b svg{stroke:#14213d}
+body:has(#ic) #pin.on svg{stroke:#241a00}
+body:has(#ic) #pin.on{background:#ffd36a!important}
+/* error page */
+small{color:#14213d}
+}
+/* smooth switch (off when Smooth motion is off) */
+html:not(.reduce) body,html:not(.reduce) .r,html:not(.reduce) .bar,html:not(.reduce) #top,html:not(.reduce) #url,html:not(.reduce) #pop,html:not(.reduce) #menu,html:not(.reduce) .f,html:not(.reduce) input,html:not(.reduce) select{transition:background-color .35s,color .35s,border-color .35s,box-shadow .35s}
+@media (prefers-color-scheme: light){.sr{border-top-color:#14213d1a!important}}
+
+/* Slim floating scrollbar (internal pages): thin pill, grows and glows on hover */
+html{scroll-behavior:smooth}
+::-webkit-scrollbar{width:14px;height:14px;background:transparent}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{background:#ffffff33;border-radius:10px;border:5px solid transparent;background-clip:padding-box;min-height:48px;transition:background .2s}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#4d8dff,#a24bff);background-clip:padding-box;border-width:3px}
+::-webkit-scrollbar-thumb:active{background:#a24bff;background-clip:padding-box;border-width:3px}
+@media (prefers-color-scheme:light){::-webkit-scrollbar-thumb{background:#0000003a;background-clip:padding-box}}
+
+/* Back arrow beside page titles (internal pages) */
+h1:has(>.bk){display:flex;align-items:center;gap:14px}
+.bk{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;color:inherit;border:1px solid #ffffff2a;background:#ffffff12;transition:.2s}
+.bk:dir(rtl) svg{transform:scaleX(-1)}
+.bk:hover{color:#fff;border-color:transparent;background:linear-gradient(135deg,#4d8dff,#a24bff);transform:translateX(-2px)}
+.bk:dir(rtl):hover{transform:translateX(2px)}
+@media (prefers-color-scheme:light){.bk{border-color:#0002;background:#0000000a}.bk:hover{color:#fff}}

@@ -1,0 +1,13 @@
+:root{--ease-spring:cubic-bezier(.34,1.45,.5,1);--ease-out:cubic-bezier(.2,.8,.2,1);--d-fast:160ms;--d-med:240ms}
+@keyframes mIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes mFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes mPop{from{opacity:0;transform:translateX(-14px) scale(.8)}to{opacity:1;transform:none}}
+#pop,#menu{transform-origin:bottom center;animation:mIn var(--d-med) var(--ease-spring)}
+#ic,.b{animation:mPop var(--d-med) var(--ease-spring)}
+#ic:hover{transform:translateY(-2px) scale(1.06)}#ic{transition:transform var(--d-fast) var(--ease-spring)}
+.ic,.t,button,select,.r,.it,.tile,.card,.sw,.tg{transition-property:transform,opacity,background-color,box-shadow;transition-duration:var(--d-fast);transition-timing-function:var(--ease-out)}
+button:active,.ic:active,.it:active{transform:scale(.94)}
+.sw *,.tg *,input[type=checkbox]+*{transition:transform var(--d-fast) var(--ease-spring),background-color var(--d-fast)}
+body.pg>*,.page>*{animation:mFade var(--d-med) var(--ease-out) both}
+html.reduce *,html.reduce *::before,html.reduce *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){html:not(.motion) *{animation:none!important;transition:none!important}}
